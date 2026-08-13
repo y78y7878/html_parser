@@ -9,15 +9,17 @@ headers = {
                   "AppleWebKit/537.36 (KHTML, like Gecko) "
                   "Chrome/115.0 Safari/537.36",
     "Accept": "application/json, text/html;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
+    "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
     "Accept-Encoding": "gzip, deflate, br",
     "Connection": "keep-alive",
-    "Referer": "https://tw.stock.yahoo.com/",
-    "Authorization": "Bearer <your_token_here>",  # 如果需要驗證
 }
 
-response = requests.get(url, headers=headers)
 
+response = requests.get(url, headers=headers)
+response.encoding = "utf-8" 
 print(response.status_code)
 
 print("呼叫的結果(網頁內容):", response.text)
+
+with open("C://proj/y78y7878/news/yahoo_stock.html", "w", encoding="utf-8") as file:
+    file.write(response.text)
